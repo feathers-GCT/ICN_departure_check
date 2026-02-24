@@ -1,0 +1,97 @@
+﻿<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>출국편 현황 대시보드</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Oxanium:wght@300;400;600;700&family=Source+Sans+3:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark">ICN</div>
+          <div>
+            <div class="brand-title">Passenger Departures</div>
+            <div class="brand-sub">Incheon International Airport</div>
+          </div>
+        </div>
+        <div class="clock" id="clock"></div>
+      </header>
+
+      <section class="filters">
+        <div class="filter-group">
+          <label for="searchday">출발일</label>
+          <input type="date" id="searchday" />
+        </div>
+        <div class="filter-group">
+          <label for="from_time">시작</label>
+          <input type="time" id="from_time" value="00:00" />
+        </div>
+        <div class="filter-group">
+          <label for="to_time">종료</label>
+          <input type="time" id="to_time" value="23:59" />
+        </div>
+        <div class="filter-group">
+          <label for="keyword">검색</label>
+          <input type="text" id="keyword" placeholder="항공사, 편명, 목적지" />
+        </div>
+        <div class="filter-group">
+          <label for="status">상태</label>
+          <select id="status">
+            <option value="">전체</option>
+            <option value="출발">출발</option>
+            <option value="탑승중">탑승중</option>
+            <option value="지연">지연</option>
+            <option value="결항">결항</option>
+          </select>
+        </div>
+        <button id="refresh">새로고침</button>
+      </section>
+
+      <section class="board">
+        <div class="board-title">출국편</div>
+        <div class="board-header">
+          <div>시간</div>
+          <div>항공사</div>
+          <div>편명</div>
+          <div>목적지</div>
+          <div>터미널</div>
+          <div>게이트</div>
+          <div>상태</div>
+        </div>
+        <div class="board-body" id="board"></div>
+      </section>
+
+      <section class="board board-canceled" id="canceled-section">
+        <div class="board-title">결항</div>
+        <div class="board-header">
+          <div>시간</div>
+          <div>항공사</div>
+          <div>편명</div>
+          <div>목적지</div>
+          <div>터미널</div>
+          <div>게이트</div>
+          <div>상태</div>
+        </div>
+        <div class="board-body" id="board-canceled"></div>
+      </section>
+
+      <footer class="footer">
+        <span id="summary">0 flights</span>
+        <span class="divider"></span>
+        <span id="summary-canceled">0 canceled</span>
+        <span class="divider"></span>
+        <span>Powered by data.go.kr</span>
+      </footer>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
